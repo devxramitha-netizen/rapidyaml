@@ -584,6 +584,9 @@ CharContainer format_exc(ExceptionT const& exc)
 
 /// @cond dev
 
+#ifndef RYML_ABORT_ON_ASSERT
+#   define RYML_ABORT_ON_ASSERT (0)
+#endif
 
 #if !RYML_USE_ASSERT
 #   define RYML_WITH_ASSERT_(...)
