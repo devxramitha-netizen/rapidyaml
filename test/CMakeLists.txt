@@ -103,10 +103,6 @@ ryml_add_quickstart_test(ryml-test-quickstart-ints  bad_arena WILL_FAIL ARGS -a 
 c4_add_library(ryml-_testlib LIBRARY_TYPE STATIC
     SOURCES
        test_lib/callbacks_tester.hpp
-       test_lib/test_case.hpp
-       test_lib/test_case.cpp
-       test_lib/test_case_node.hpp
-       test_lib/test_case_node.cpp
        test_lib/test_compare_events.hpp
        test_lib/test_compare_events.cpp
        test_lib/test_engine.hpp
@@ -132,10 +128,10 @@ c4_add_library(ryml-_testmain LIBRARY_TYPE OBJECT
 )
 
 function(ryml_add_test test_name)
-    cmake_parse_arguments("" "BIG" "" "LIBS" ${ARGN})
+    cmake_parse_arguments("" "BIG" "" "LIBS;SRC" ${ARGN})
     set(t ryml-test-${test_name})
     c4_add_executable(${t}
-        SOURCES test_${test_name}.cpp
+        SOURCES test_${test_name}.cpp ${_SRC}
         LIBS ryml-_testlib ryml-_testmain
         FOLDER test)
     ryml_testbm_link_with_c4core(${t})
@@ -151,6 +147,10 @@ endfunction()
 
 c4_add_library(ryml-_testgroup LIBRARY_TYPE STATIC
     SOURCES
+       test_lib/test_case.hpp
+       test_lib/test_case.cpp
+       test_lib/test_case_node.hpp
+       test_lib/test_case_node.cpp
        test_lib/test_group.hpp
        test_lib/test_group.def.hpp
        test_lib/test_group.cpp
@@ -216,7 +216,9 @@ ryml_add_test(node_type)
 ryml_add_test(tree)
 ryml_add_test(tree_build)
 ryml_add_test(noderef)
-ryml_add_test(emit)
+ryml_add_test(emit_1 SRC test_emits/test_emits_common.hpp test_emits/test_emits_common.cpp)
+ryml_add_test(emit_2 SRC test_emits/test_emits_common.hpp test_emits/test_emits_common.cpp)
+ryml_add_test(emit_3 SRC test_emits/test_emits_common.hpp test_emits/test_emits_common.cpp)
 ryml_add_test(style)
 ryml_add_test(serialize_1)
 ryml_add_test(serialize_2)
