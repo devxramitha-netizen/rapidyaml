@@ -244,7 +244,13 @@ ryml_add_test(scalar_folded)
 ryml_add_test(scalar_plain)
 ryml_add_test(tag)
 ryml_add_test(qmrk)
+ryml_add_test(number)
 ryml_add_test(github_issues)
+
+# these legacy tests use the hand-rolled CaseNode structure initially
+# created to create reference results. This structure is heavy on the
+# compiler. The engine tests have since been added, and ideally these
+# legacy CaseNode tests should be migrated to engine tests.
 ryml_add_test_legacy(empty_file_legacy)
 ryml_add_test_legacy(doc_legacy)
 ryml_add_test_legacy(seq_legacy)
@@ -260,7 +266,8 @@ ryml_add_test_legacy(qmrk_legacy)
 ryml_add_test_legacy(scalar_names)
 ryml_add_test_legacy(anchor_legacy)
 ryml_add_test_legacy(indentation_legacy)
-ryml_add_test_legacy(number)
+ryml_add_test_legacy(number_legacy)
+
 # workaround for a false positive warning in gcc14 --std=c++20 -O2
 if(CMAKE_COMPILER_IS_GNUCXX
         AND (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 13)
