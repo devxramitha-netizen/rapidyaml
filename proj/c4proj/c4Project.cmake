@@ -2917,17 +2917,21 @@ ${ARGN}
                 set(gtesttag release-${gtestversion})
             # required: fall back when using c++14
             elseif(CMAKE_CXX_STANDARD VERSION_LESS_EQUAL 14)
-                # note: they claim that v1.16.0 supports c++14, but
-                # that's not the case. The earliest version that we have
-                # seen working with for c++14 is this one:
+                # note: gtest claims v1.16.0 supports c++14, but
+                # that's not the case. The latest version that we have
+                # seen working with c++14 is this one:
                 set(gtestversion 1.14.0)
                 set(gtesttag v${gtestversion})
+            endif()
+            if(NOT MSVC)
+                set(gtest_btoverride_ CMAKE_BUILD_TYPE Release)
             endif()
             c4_import_remote_proj(gtest-${gtestversion} ${CMAKE_CURRENT_BINARY_DIR}/ext/gtest
                 REMOTE
                   GIT_REPOSITORY https://github.com/google/googletest.git
                   GIT_TAG ${gtesttag} GIT_SHALLOW ON
                 OVERRIDE
+                  ${gtest_btoverride_}
                   BUILD_GTEST ON
                   BUILD_GMOCK OFF
                   gtest_force_shared_crt ON
